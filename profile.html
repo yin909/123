@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSGO Vanguard - Profile</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="nav-items">
+            <a href="index.html" class="nav-item">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>DASHBOARD</span>
+            </a>
+            <a href="matchmaking.html" class="nav-item">
+                <i class="fas fa-crosshair"></i>
+                <span>MATCHMAKING</span>
+            </a>
+            <a href="tournaments.html" class="nav-item">
+                <i class="fas fa-trophy"></i>
+                <span>TOURNAMENTS</span>
+            </a>
+            <a href="command-center.html" class="nav-item">
+                <i class="fas fa-users"></i>
+                <span>COMMAND CENTER</span>
+            </a>
+        </div>
+        <div class="sidebar-bottom">
+            <a href="settings.html" class="nav-item">
+                <i class="fas fa-cog"></i>
+                <span>SYSTEMS</span>
+            </a>
+            <a href="#" class="nav-item disconnect" onclick="confirmDisconnect()">
+                <i class="fas fa-power-off"></i>
+                <span>DISCONNECT</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <header class="header">
+            <div class="header-left">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="搜索玩家、战队、赛事...">
+                </div>
+            </div>
+            <div class="header-center">
+                <div class="logo">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>CSGO VANGUARD</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="notification-btn">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge">3</span>
+                </button>
+                <button class="inventory-btn">
+                    <i class="fas fa-backpack"></i>
+                </button>
+                <a href="profile.html" class="profile-btn">
+                    <img src="https://via.placeholder.com/40" alt="Profile">
+                    <span>SPARTAN_X9</span>
+                </a>
+            </div>
+        </header>
+
+        <div class="profile-container">
+            <section class="profile-header">
+                <div class="profile-bg"></div>
+                <div class="profile-info">
+                    <img src="https://via.placeholder.com/150" alt="Profile" class="profile-pic">
+                    <div class="profile-details">
+                        <h1>SPARTAN_X9</h1>
+                        <p>全球排名 #1 | Global Elite</p>
+                        <div class="profile-stats-row">
+                            <div class="profile-stat">
+                                <span class="stat-value">4,822</span>
+                                <span class="stat-label">ELO积分</span>
+                            </div>
+                            <div class="profile-stat">
+                                <span class="stat-value">2,847</span>
+                                <span class="stat-label">总击杀</span>
+                            </div>
+                            <div class="profile-stat">
+                                <span class="stat-value">72%</span>
+                                <span class="stat-label">胜率</span>
+                            </div>
+                            <div class="profile-stat">
+                                <span class="stat-value">1.35</span>
+                                <span class="stat-label">Rating</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="profile-actions">
+                        <button class="btn btn-primary">编辑资料</button>
+                        <button class="btn btn-secondary">查看库存</button>
+                    </div>
+                </div>
+            </section>
+
+            <div class="profile-content">
+                <div class="profile-main">
+                    <section class="stats-section">
+                        <div class="section-header">
+                            <h2><i class="fas fa-bar-chart"></i> 统计数据</h2>
+                        </div>
+                        <div class="stats-cards">
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-crosshair"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <span class="stat-value">2,847</span>
+                                    <span class="stat-label">总击杀</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-skull"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <span class="stat-value">1,982</span>
+                                    <span class="stat-label">总死亡</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-brain"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <span class="stat-value">1.43</span>
+                                    <span class="stat-label">K/D比率</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-target"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <span class="stat-value">35%</span>
+                                    <span class="stat-label">爆头率</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <span class="stat-value">1,247</span>
+                                    <span class="stat-label">游戏时长(小时)</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-trophy"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <span class="stat-value">156</span>
+                                    <span class="stat-label">MVP次数</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="weapons-section">
+                        <div class="section-header">
+                            <h2><i class="fas fa-gun"></i> 武器统计</h2>
+                        </div>
+                        <div class="weapons-list">
+                            <div class="weapon-item">
+                                <img src="https://via.placeholder.com/60" alt="AK-47">
+                                <div class="weapon-info">
+                                    <span class="weapon-name">AK-47</span>
+                                    <div class="weapon-stats">
+                                        <span>击杀: 1,247</span>
+                                        <span>命中率: 45%</span>
+                                    </div>
+                                </div>
+                                <div class="weapon-percent">
+                                    <div class="weapon-bar">
+                                        <div class="weapon-fill" style="width: 75%"></div>
+                                    </div>
+                                    <span>75%</span>
+                                </div>
+                            </div>
+                            <div class="weapon-item">
+                                <img src="https://via.placeholder.com/60" alt="AWP">
+                                <div class="weapon-info">
+                                    <span class="weapon-name">AWP</span>
+                                    <div class="weapon-stats">
+                                        <span>击杀: 562</span>
+                                        <span>命中率: 82%</span>
+                                    </div>
+                                </div>
+                                <div class="weapon-percent">
+                                    <div class="weapon-bar">
+                                        <div class="weapon-fill" style="width: 45%"></div>
+                                    </div>
+                                    <span>45%</span>
+                                </div>
+                            </div>
+                            <div class="weapon-item">
+                                <img src="https://via.placeholder.com/60" alt="M4A4">
+                                <div class="weapon-info">
+                                    <span class="weapon-name">M4A4</span>
+                                    <div class="weapon-stats">
+                                        <span>击杀: 428</span>
+                                        <span>命中率: 38%</span>
+                                    </div>
+                                </div>
+                                <div class="weapon-percent">
+                                    <div class="weapon-bar">
+                                        <div class="weapon-fill" style="width: 32%"></div>
+                                    </div>
+                                    <span>32%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="recent-games">
+                        <div class="section-header">
+                            <h2><i class="fas fa-history"></i> 最近比赛</h2>
+                        </div>
+                        <div class="games-list">
+                            <div class="game-item win">
+                                <div class="game-map">
+                                    <i class="fas fa-map"></i>
+                                    <span>Mirage</span>
+                                </div>
+                                <div class="game-score">
+                                    <span class="score-winner">16</span>
+                                    <span>-</span>
+                                    <span class="score-loser">12</span>
+                                </div>
+                                <div class="game-stats">
+                                    <span>28击杀</span>
+                                    <span>15死亡</span>
+                                    <span>1.35 Rating</span>
+                                </div>
+                                <span class="game-time">2小时前</span>
+                            </div>
+                            <div class="game-item lose">
+                                <div class="game-map">
+                                    <i class="fas fa-map"></i>
+                                    <span>Inferno</span>
+                                </div>
+                                <div class="game-score">
+                                    <span class="score-loser">14</span>
+                                    <span>-</span>
+                                    <span class="score-winner">16</span>
+                                </div>
+                                <div class="game-stats">
+                                    <span>22击杀</span>
+                                    <span>18死亡</span>
+                                    <span>1.12 Rating</span>
+                                </div>
+                                <span class="game-time">3小时前</span>
+                            </div>
+                            <div class="game-item win">
+                                <div class="game-map">
+                                    <i class="fas fa-map"></i>
+                                    <span>Nuke</span>
+                                </div>
+                                <div class="game-score">
+                                    <span class="score-winner">16</span>
+                                    <span>-</span>
+                                    <span class="score-loser">8</span>
+                                </div>
+                                <div class="game-stats">
+                                    <span>35击杀</span>
+                                    <span>12死亡</span>
+                                    <span>1.58 Rating</span>
+                                </div>
+                                <span class="game-time">昨天</span>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="profile-sidebar">
+                    <section class="achievements">
+                        <div class="section-header">
+                            <h3><i class="fas fa-award"></i> 成就</h3>
+                        </div>
+                        <div class="achievements-grid">
+                            <div class="achievement-item unlocked">
+                                <i class="fas fa-star"></i>
+                                <span>Global Elite</span>
+                            </div>
+                            <div class="achievement-item unlocked">
+                                <i class="fas fa-trophy"></i>
+                                <span>联赛冠军</span>
+                            </div>
+                            <div class="achievement-item unlocked">
+                                <i class="fas fa-bullseye"></i>
+                                <span>千杀达成</span>
+                            </div>
+                            <div class="achievement-item locked">
+                                <i class="fas fa-lock"></i>
+                                <span>万杀大师</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="clan-info">
+                        <div class="section-header">
+                            <h3><i class="fas fa-users"></i> 所属战队</h3>
+                        </div>
+                        <div class="clan-card">
+                            <img src="https://via.placeholder.com/60" alt="Clan">
+                            <div class="clan-info-content">
+                                <span class="clan-name">SHADOW SQUAD</span>
+                                <span class="clan-rank">全球排名 #42</span>
+                            </div>
+                            <a href="command-center.html" class="clan-link">查看战队</a>
+                        </div>
+                    </section>
+
+                    <section class="friends-section">
+                        <div class="section-header">
+                            <h3><i class="fas fa-users"></i> 在线好友</h3>
+                        </div>
+                        <div class="friends-list">
+                            <div class="friend-item">
+                                <img src="https://via.placeholder.com/35" alt="Friend">
+                                <div class="friend-info">
+                                    <span class="friend-name">GHOST_FURIA</span>
+                                    <span class="friend-status online">在线</span>
+                                </div>
+                            </div>
+                            <div class="friend-item">
+                                <img src="https://via.placeholder.com/35" alt="Friend">
+                                <div class="friend-info">
+                                    <span class="friend-name">SLAYER_STRIKE</span>
+                                    <span class="friend-status online">在线</span>
+                                </div>
+                            </div>
+                            <div class="friend-item">
+                                <img src="https://via.placeholder.com/35" alt="Friend">
+                                <div class="friend-info">
+                                    <span class="friend-name">NOVA_X1</span>
+                                    <span class="friend-status offline">离线</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

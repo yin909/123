@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSGO Vanguard - Tournaments</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="nav-items">
+            <a href="index.html" class="nav-item">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>DASHBOARD</span>
+            </a>
+            <a href="matchmaking.html" class="nav-item">
+                <i class="fas fa-crosshair"></i>
+                <span>MATCHMAKING</span>
+            </a>
+            <a href="tournaments.html" class="nav-item active">
+                <i class="fas fa-trophy"></i>
+                <span>TOURNAMENTS</span>
+            </a>
+            <a href="command-center.html" class="nav-item">
+                <i class="fas fa-users"></i>
+                <span>COMMAND CENTER</span>
+            </a>
+        </div>
+        <div class="sidebar-bottom">
+            <a href="settings.html" class="nav-item">
+                <i class="fas fa-cog"></i>
+                <span>SYSTEMS</span>
+            </a>
+            <a href="#" class="nav-item disconnect" onclick="confirmDisconnect()">
+                <i class="fas fa-power-off"></i>
+                <span>DISCONNECT</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <header class="header">
+            <div class="header-left">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="搜索玩家、战队、赛事...">
+                </div>
+            </div>
+            <div class="header-center">
+                <div class="logo">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>CSGO VANGUARD</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="notification-btn">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge">3</span>
+                </button>
+                <button class="inventory-btn">
+                    <i class="fas fa-backpack"></i>
+                </button>
+                <a href="profile.html" class="profile-btn">
+                    <img src="https://via.placeholder.com/40" alt="Profile">
+                    <span>SPARTAN_X9</span>
+                </a>
+            </div>
+        </header>
+
+        <div id="vanguard-masters" class="tournament-container">
+            <section class="featured-tournament">
+                <div class="tournament-hero">
+                    <div class="hero-overlay"></div>
+                    <div class="tournament-info">
+                        <span class="tournament-badge">VANGUARD MASTERS</span>
+                        <h1>VANGUARD MASTERS 2024 FINALS</h1>
+                        <p>雷克雅未克 | 2024年12月15日 - 22日</p>
+                        <div class="tournament-stats">
+                            <div class="tournament-stat">
+                                <span class="stat-value">16</span>
+                                <span class="stat-label">参赛战队</span>
+                            </div>
+                            <div class="tournament-stat">
+                                <span class="stat-value">$2,000,000</span>
+                                <span class="stat-label">总奖金池</span>
+                            </div>
+                            <div class="tournament-stat">
+                                <span class="stat-value">500K+</span>
+                                <span class="stat-label">观众峰值</span>
+                            </div>
+                        </div>
+                        <div class="tournament-buttons">
+                            <button class="btn btn-primary">立即报名</button>
+                            <button class="btn btn-secondary">查看赛程</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="tournament-content">
+                <div class="tournament-main">
+                    <section class="matches-section">
+                        <div class="section-header">
+                            <h2><i class="fas fa-calendar"></i> 今日赛程</h2>
+                            <div class="date-tabs">
+                                <button class="date-tab active">今天</button>
+                                <button class="date-tab">明天</button>
+                                <button class="date-tab">本周</button>
+                            </div>
+                        </div>
+                        <div class="match-schedule">
+                            <div class="match-item live">
+                                <span class="match-time">14:00</span>
+                                <div class="match-teams">
+                                    <div class="team">
+                                        <img src="https://via.placeholder.com/40" alt="Team">
+                                        <span>TEAM LIQUID</span>
+                                    </div>
+                                    <div class="match-score">
+                                        <span>11</span>
+                                        <span>-</span>
+                                        <span>9</span>
+                                    </div>
+                                    <div class="team">
+                                        <span>FAZE CLAN</span>
+                                        <img src="https://via.placeholder.com/40" alt="Team">
+                                    </div>
+                                </div>
+                                <span class="match-stage">四分之一决赛</span>
+                                <button class="watch-btn">观看</button>
+                            </div>
+                            <div class="match-item">
+                                <span class="match-time">16:30</span>
+                                <div class="match-teams">
+                                    <div class="team">
+                                        <img src="https://via.placeholder.com/40" alt="Team">
+                                        <span>NATUS VINCERE</span>
+                                    </div>
+                                    <div class="match-score">
+                                        <span>VS</span>
+                                    </div>
+                                    <div class="team">
+                                        <span>ENCE</span>
+                                        <img src="https://via.placeholder.com/40" alt="Team">
+                                    </div>
+                                </div>
+                                <span class="match-stage">四分之一决赛</span>
+                                <button class="watch-btn">预约</button>
+                            </div>
+                            <div class="match-item">
+                                <span class="match-time">19:00</span>
+                                <div class="match-teams">
+                                    <div class="team">
+                                        <img src="https://via.placeholder.com/40" alt="Team">
+                                        <span>G2 ESPORTS</span>
+                                    </div>
+                                    <div class="match-score">
+                                        <span>VS</span>
+                                    </div>
+                                    <div class="team">
+                                        <span>BIG</span>
+                                        <img src="https://via.placeholder.com/40" alt="Team">
+                                    </div>
+                                </div>
+                                <span class="match-stage">四分之一决赛</span>
+                                <button class="watch-btn">预约</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="standings-section">
+                        <div class="section-header">
+                            <h2><i class="fas fa-trophy"></i> 排行榜</h2>
+                        </div>
+                        <div class="standings-table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>排名</th>
+                                        <th>战队</th>
+                                        <th>胜/负</th>
+                                        <th>积分</th>
+                                        <th>净胜局</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="top-team">
+                                        <td class="rank">1</td>
+                                        <td class="team">
+                                            <img src="https://via.placeholder.com/30" alt="Team">
+                                            <span>NATUS VINCERE</span>
+                                        </td>
+                                        <td>5-1</td>
+                                        <td>15</td>
+                                        <td>+28</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="rank">2</td>
+                                        <td class="team">
+                                            <img src="https://via.placeholder.com/30" alt="Team">
+                                            <span>TEAM LIQUID</span>
+                                        </td>
+                                        <td>4-2</td>
+                                        <td>12</td>
+                                        <td>+15</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="rank">3</td>
+                                        <td class="team">
+                                            <img src="https://via.placeholder.com/30" alt="Team">
+                                            <span>FAZE CLAN</span>
+                                        </td>
+                                        <td>4-2</td>
+                                        <td>12</td>
+                                        <td>+12</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="rank">4</td>
+                                        <td class="team">
+                                            <img src="https://via.placeholder.com/30" alt="Team">
+                                            <span>G2 ESPORTS</span>
+                                        </td>
+                                        <td>3-3</td>
+                                        <td>9</td>
+                                        <td>+5</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="rank">5</td>
+                                        <td class="team">
+                                            <img src="https://via.placeholder.com/30" alt="Team">
+                                            <span>ENCE</span>
+                                        </td>
+                                        <td>2-4</td>
+                                        <td>6</td>
+                                        <td>-8</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="tournament-sidebar">
+                    <section class="bracket-section">
+                        <div class="section-header">
+                            <h3><i class="fas fa-bracket"></i> 淘汰赛对阵</h3>
+                        </div>
+                        <div class="bracket">
+                            <div class="bracket-round">
+                                <div class="bracket-match">
+                                    <span>LIQUID</span>
+                                    <span>VS</span>
+                                    <span>FAZE</span>
+                                </div>
+                                <div class="bracket-match">
+                                    <span>NAVI</span>
+                                    <span>VS</span>
+                                    <span>ENCE</span>
+                                </div>
+                            </div>
+                            <div class="bracket-arrow">↓</div>
+                            <div class="bracket-round">
+                                <div class="bracket-match">
+                                    <span>WINNER</span>
+                                    <span>VS</span>
+                                    <span>WINNER</span>
+                                </div>
+                                <div class="bracket-match">
+                                    <span>G2</span>
+                                    <span>VS</span>
+                                    <span>BIG</span>
+                                </div>
+                            </div>
+                            <div class="bracket-arrow">↓</div>
+                            <div class="bracket-round final">
+                                <div class="bracket-match">
+                                    <span>WINNER</span>
+                                    <span>VS</span>
+                                    <span>WINNER</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="top-players">
+                        <div class="section-header">
+                            <h3><i class="fas fa-star"></i> 明星选手</h3>
+                        </div>
+                        <div class="player-list">
+                            <div class="player-item">
+                                <img src="https://via.placeholder.com/45" alt="Player">
+                                <div class="player-info">
+                                    <span class="player-name">s1mple</span>
+                                    <span class="player-team">NAVI</span>
+                                </div>
+                                <span class="player-stat">1.35 Rating</span>
+                            </div>
+                            <div class="player-item">
+                                <img src="https://via.placeholder.com/45" alt="Player">
+                                <div class="player-info">
+                                    <span class="player-name">zywoo</span>
+                                    <span class="player-team">VITALITY</span>
+                                </div>
+                                <span class="player-stat">1.32 Rating</span>
+                            </div>
+                            <div class="player-item">
+                                <img src="https://via.placeholder.com/45" alt="Player">
+                                <div class="player-info">
+                                    <span class="player-name">device</span>
+                                    <span class="player-team">NIP</span>
+                                </div>
+                                <span class="player-stat">1.28 Rating</span>
+                            </div>
+                            <div class="player-item">
+                                <img src="https://via.placeholder.com/45" alt="Player">
+                                <div class="player-info">
+                                    <span class="player-name">rain</span>
+                                    <span class="player-team">FAZE</span>
+                                </div>
+                                <span class="player-stat">1.25 Rating</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="prize-pool">
+                        <div class="section-header">
+                            <h3><i class="fas fa-trophy"></i> 奖金池</h3>
+                        </div>
+                        <div class="prize-list">
+                            <div class="prize-item first">
+                                <span class="prize-position">1st</span>
+                                <span class="prize-amount">$800,000</span>
+                            </div>
+                            <div class="prize-item">
+                                <span class="prize-position">2nd</span>
+                                <span class="prize-amount">$400,000</span>
+                            </div>
+                            <div class="prize-item">
+                                <span class="prize-position">3rd-4th</span>
+                                <span class="prize-amount">$200,000</span>
+                            </div>
+                            <div class="prize-item">
+                                <span class="prize-position">5th-8th</span>
+                                <span class="prize-amount">$100,000</span>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

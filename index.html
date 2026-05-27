@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSGO Vanguard - Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="nav-items">
+            <a href="index.html" class="nav-item active">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>DASHBOARD</span>
+            </a>
+            <a href="matchmaking.html" class="nav-item">
+                <i class="fas fa-crosshair"></i>
+                <span>MATCHMAKING</span>
+            </a>
+            <a href="tournaments.html" class="nav-item">
+                <i class="fas fa-trophy"></i>
+                <span>TOURNAMENTS</span>
+            </a>
+            <a href="command-center.html" class="nav-item">
+                <i class="fas fa-users"></i>
+                <span>COMMAND CENTER</span>
+            </a>
+        </div>
+        <div class="sidebar-bottom">
+            <a href="settings.html" class="nav-item">
+                <i class="fas fa-cog"></i>
+                <span>SYSTEMS</span>
+            </a>
+            <a href="#" class="nav-item disconnect" onclick="confirmDisconnect()">
+                <i class="fas fa-power-off"></i>
+                <span>DISCONNECT</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <header class="header">
+            <div class="header-left">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="搜索玩家、战队、赛事...">
+                </div>
+            </div>
+            <div class="header-center">
+                <div class="logo">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>CSGO VANGUARD</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="notification-btn">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge">3</span>
+                </button>
+                <button class="inventory-btn">
+                    <i class="fas fa-backpack"></i>
+                </button>
+                <a href="profile.html" class="profile-btn">
+                    <img src="https://via.placeholder.com/40" alt="Profile">
+                    <span>SPARTAN_X9</span>
+                </a>
+            </div>
+        </header>
+
+        <section class="hero-section">
+            <div class="hero-content">
+                <div class="hero-badge">VANGUARD MASTERS</div>
+                <h1>VANGUARD MASTERS</h1>
+                <h2>2024 FINALS</h2>
+                <p>顶尖战队已在雷克雅未克就位，见证传奇诞生，赢取专属 Vanguard 武器涂装。</p>
+                <div class="hero-buttons">
+                    <a href="tournaments.html#vanguard-masters" class="btn btn-primary">立即加入匹配</a>
+                    <a href="tournaments.html#vanguard-masters" class="btn btn-secondary">查看赛事详情</a>
+                </div>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-value">1,284,502</span>
+                    <span class="stat-label">观看人数</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value">42,910</span>
+                    <span class="stat-label">参赛战队</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="content-grid">
+            <div class="main-panel">
+                <section class="active-battles">
+                    <div class="section-header">
+                        <h3><i class="fas fa-flame"></i> 正在交火 / ACTIVE BATTLES</h3>
+                        <div class="tabs">
+                            <button class="tab active">LIVE</button>
+                            <button class="tab">UPCOMING</button>
+                        </div>
+                    </div>
+                    <div class="battle-card active-card" onclick="goToMatch('match-1')">
+                        <div class="team-info">
+                            <img src="https://via.placeholder.com/50" alt="Team">
+                            <span>TEAM LIQUID</span>
+                        </div>
+                        <div class="score">
+                            <span class="score-value">11</span>
+                            <span class="score-divider">:</span>
+                            <span class="score-value">9</span>
+                        </div>
+                        <div class="team-info">
+                            <span>FAZE CLAN</span>
+                            <img src="https://via.placeholder.com/50" alt="Team">
+                        </div>
+                        <button class="spectate-btn">观战</button>
+                        <span class="map-label">Mirage</span>
+                    </div>
+                    <div class="battle-card" onclick="goToMatch('match-2')">
+                        <div class="team-info">
+                            <img src="https://via.placeholder.com/50" alt="Team">
+                            <span>NAVI</span>
+                        </div>
+                        <div class="score">
+                            <span class="score-value">1</span>
+                            <span class="score-divider">:</span>
+                            <span class="score-value">1</span>
+                        </div>
+                        <div class="team-info">
+                            <span>BRUINS</span>
+                            <img src="https://via.placeholder.com/50" alt="Team">
+                        </div>
+                        <button class="spectate-btn">观战</button>
+                        <span class="map-label">Inferno</span>
+                    </div>
+                    <div class="battle-card" onclick="goToMatch('match-3')">
+                        <div class="team-info">
+                            <img src="https://via.placeholder.com/50" alt="Team">
+                            <span>ENCE</span>
+                        </div>
+                        <div class="score">
+                            <span class="score-value">15</span>
+                            <span class="score-divider">:</span>
+                            <span class="score-value">15</span>
+                        </div>
+                        <div class="team-info">
+                            <span>ASTRAILS</span>
+                            <img src="https://via.placeholder.com/50" alt="Team">
+                        </div>
+                        <button class="spectate-btn">观战</button>
+                        <span class="map-label">Dust2</span>
+                    </div>
+
+                    <div class="join-battle">
+                        <div class="join-icon">
+                            <i class="fas fa-play"></i>
+                        </div>
+                        <div class="join-text">
+                            <h4>准备好加入下一场对局了吗？</h4>
+                            <p>当前平均排队时间: 2.4 - 3.9 分钟 (全球匹配活跃度)</p>
+                        </div>
+                        <a href="matchmaking.html" class="btn btn-primary">立即排队</a>
+                    </div>
+                </section>
+
+                <section class="news-feed">
+                    <div class="section-header">
+                        <h3><i class="fas fa-newspaper"></i> 情报中心 / NEWS FEED</h3>
+                        <a href="#" class="view-all">查看全部</a>
+                    </div>
+                    <div class="news-grid">
+                        <article class="news-card" onclick="goToNews('news-1')">
+                            <img src="https://via.placeholder.com/250x150" alt="News">
+                            <div class="news-content">
+                                <span class="news-tag">更新</span>
+                                <h4>2024 年度更新: "暗影指令" 正式开启</h4>
+                                <span class="news-date">2小时前</span>
+                            </div>
+                        </article>
+                        <article class="news-card" onclick="goToNews('news-2')">
+                            <img src="https://via.placeholder.com/250x150" alt="News">
+                            <div class="news-content">
+                                <span class="news-tag">攻略</span>
+                                <h4>专访 s1mple: 重返巅峰的战术思考</h4>
+                                <span class="news-date">5小时前</span>
+                            </div>
+                        </article>
+                        <article class="news-card" onclick="goToNews('news-3')">
+                            <img src="https://via.placeholder.com/250x150" alt="News">
+                            <div class="news-content">
+                                <span class="news-tag">赛事</span>
+                                <h4>俄罗斯德比: 莫斯科德比精彩落幕</h4>
+                                <span class="news-date">昨天</span>
+                            </div>
+                        </article>
+                        <article class="news-card" onclick="goToNews('news-4')">
+                            <img src="https://via.placeholder.com/250x150" alt="News">
+                            <div class="news-content">
+                                <span class="news-tag">社区</span>
+                                <h4>社区地图: Mirage 地图重制计划公布</h4>
+                                <span class="news-date">2天前</span>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+            </div>
+
+            <div class="side-panel">
+                <section class="global-rankings">
+                    <div class="section-header">
+                        <h3><i class="fas fa-trophy"></i> 全球排行榜</h3>
+                        <a href="#" class="view-all">查看全部</a>
+                    </div>
+                    <div class="ranking-list">
+                        <div class="ranking-item top">
+                            <span class="rank">1</span>
+                            <img src="https://via.placeholder.com/35" alt="Player">
+                            <div class="player-info">
+                                <span class="player-name">SPARTAN_X9</span>
+                                <span class="player-rank">Global Elite</span>
+                            </div>
+                            <span class="player-points">4,822</span>
+                        </div>
+                        <div class="ranking-item">
+                            <span class="rank">2</span>
+                            <img src="https://via.placeholder.com/35" alt="Player">
+                            <div class="player-info">
+                                <span class="player-name">ZERO_CLAN</span>
+                                <span class="player-rank">Supreme</span>
+                            </div>
+                            <span class="player-points">4,650</span>
+                        </div>
+                        <div class="ranking-item">
+                            <span class="rank">3</span>
+                            <img src="https://via.placeholder.com/35" alt="Player">
+                            <div class="player-info">
+                                <span class="player-name">M16_PRODIGY</span>
+                                <span class="player-rank">Global Elite</span>
+                            </div>
+                            <span class="player-points">4,580</span>
+                        </div>
+                        <div class="ranking-item">
+                            <span class="rank">4</span>
+                            <img src="https://via.placeholder.com/35" alt="Player">
+                            <div class="player-info">
+                                <span class="player-name">ACE_X1</span>
+                                <span class="player-rank">Supreme</span>
+                            </div>
+                            <span class="player-points">4,420</span>
+                        </div>
+                        <div class="ranking-item">
+                            <span class="rank">5</span>
+                            <img src="https://via.placeholder.com/35" alt="Player">
+                            <div class="player-info">
+                                <span class="player-name">BLAZE_OP</span>
+                                <span class="player-rank">Global Elite</span>
+                            </div>
+                            <span class="player-points">4,390</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="system-intel">
+                    <div class="section-header">
+                        <h3><i class="fas fa-shield"></i> SYSTEM INTEL</h3>
+                    </div>
+                    <div class="system-status">
+                        <div class="status-item">
+                            <span class="status-label">服务器状态</span>
+                            <span class="status-badge online">在线中</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">VAC 防护</span>
+                            <span class="status-badge secure">已启用</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">全球匹配延迟</span>
+                            <span class="status-value">12.82 MS</span>
+                        </div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-label">服务器负载</div>
+                        <div class="progress-track">
+                            <div class="progress-fill" style="width: 67%"></div>
+                        </div>
+                        <span class="progress-percent">67%</span>
+                    </div>
+                </section>
+
+                <section class="daily-mission">
+                    <div class="section-header">
+                        <h3><i class="fas fa-target"></i> 每日任务</h3>
+                    </div>
+                    <div class="mission-card">
+                        <p>在一局比赛中获得 10 次爆头击杀</p>
+                        <div class="mission-progress">
+                            <div class="mission-track">
+                                <div class="mission-fill" style="width: 70%"></div>
+                            </div>
+                            <span>7/10</span>
+                        </div>
+                        <button class="claim-btn">领取奖励</button>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

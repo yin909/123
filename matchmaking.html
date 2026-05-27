@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSGO Vanguard - Matchmaking</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="nav-items">
+            <a href="index.html" class="nav-item">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>DASHBOARD</span>
+            </a>
+            <a href="matchmaking.html" class="nav-item active">
+                <i class="fas fa-crosshair"></i>
+                <span>MATCHMAKING</span>
+            </a>
+            <a href="tournaments.html" class="nav-item">
+                <i class="fas fa-trophy"></i>
+                <span>TOURNAMENTS</span>
+            </a>
+            <a href="command-center.html" class="nav-item">
+                <i class="fas fa-users"></i>
+                <span>COMMAND CENTER</span>
+            </a>
+        </div>
+        <div class="sidebar-bottom">
+            <a href="settings.html" class="nav-item">
+                <i class="fas fa-cog"></i>
+                <span>SYSTEMS</span>
+            </a>
+            <a href="#" class="nav-item disconnect" onclick="confirmDisconnect()">
+                <i class="fas fa-power-off"></i>
+                <span>DISCONNECT</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <header class="header">
+            <div class="header-left">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="搜索玩家、战队、赛事...">
+                </div>
+            </div>
+            <div class="header-center">
+                <div class="logo">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>CSGO VANGUARD</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="notification-btn">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge">3</span>
+                </button>
+                <button class="inventory-btn">
+                    <i class="fas fa-backpack"></i>
+                </button>
+                <a href="profile.html" class="profile-btn">
+                    <img src="https://via.placeholder.com/40" alt="Profile">
+                    <span>SPARTAN_X9</span>
+                </a>
+            </div>
+        </header>
+
+        <div class="matchmaking-container">
+            <div class="matchmaking-main">
+                <div class="section-header">
+                    <h2><i class="fas fa-crosshair"></i> 选择战术模式</h2>
+                    <div class="mode-tabs">
+                        <button class="mode-tab active">竞技模式 (RANKED)</button>
+                        <button class="mode-tab">休闲模式 (CASUAL)</button>
+                        <button class="mode-tab">死亡竞赛</button>
+                        <button class="mode-tab">练习模式</button>
+                    </div>
+                </div>
+
+                <div class="map-section">
+                    <h3><i class="fas fa-map"></i> 服役生涯地图池</h3>
+                    <div class="map-grid">
+                        <div class="map-card selected" onclick="selectMap('mirage')">
+                            <img src="https://via.placeholder.com/280x160" alt="Mirage">
+                            <div class="map-info">
+                                <span class="map-name">MIRAGE</span>
+                                <div class="map-stats">
+                                    <span>胜率: 51.3%</span>
+                                    <span>时长: 25:32</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="map-card" onclick="selectMap('inferno')">
+                            <img src="https://via.placeholder.com/280x160" alt="Inferno">
+                            <div class="map-info">
+                                <span class="map-name">INFERNO</span>
+                                <div class="map-stats">
+                                    <span>胜率: 48.7%</span>
+                                    <span>时长: 24:18</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="map-card" onclick="selectMap('nuke')">
+                            <img src="https://via.placeholder.com/280x160" alt="Nuke">
+                            <div class="map-info">
+                                <span class="map-name">NUKE</span>
+                                <div class="map-stats">
+                                    <span>胜率: 52.1%</span>
+                                    <span>时长: 26:45</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="map-card" onclick="selectMap('overpass')">
+                            <img src="https://via.placeholder.com/280x160" alt="Overpass">
+                            <div class="map-info">
+                                <span class="map-name">OVERPASS</span>
+                                <div class="map-stats">
+                                    <span>胜率: 49.8%</span>
+                                    <span>时长: 25:08</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="map-card" onclick="selectMap('vertigo')">
+                            <img src="https://via.placeholder.com/280x160" alt="Vertigo">
+                            <div class="map-info">
+                                <span class="map-name">VERTIGO</span>
+                                <div class="map-stats">
+                                    <span>胜率: 50.2%</span>
+                                    <span>时长: 24:55</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="map-card" onclick="selectMap('ancient')">
+                            <img src="https://via.placeholder.com/280x160" alt="Ancient">
+                            <div class="map-info">
+                                <span class="map-name">ANCIENT</span>
+                                <div class="map-stats">
+                                    <span>胜率: 51.5%</span>
+                                    <span>时长: 25:12</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="start-match-section">
+                    <button class="btn btn-primary btn-large" onclick="startMatchmaking()">
+                        <i class="fas fa-play"></i>
+                        <span>开始 寻找比赛</span>
+                    </button>
+                    <p class="queue-info">预计排队时间: 2.4 - 3.9 分钟</p>
+                </div>
+            </div>
+
+            <div class="matchmaking-sidebar">
+                <section class="current-squad">
+                    <div class="section-header">
+                        <h3><i class="fas fa-users"></i> 当前小队</h3>
+                        <button class="invite-btn">邀请玩家</button>
+                    </div>
+                    <div class="squad-list">
+                        <div class="squad-member leader">
+                            <img src="https://via.placeholder.com/45" alt="Player">
+                            <div class="member-info">
+                                <span class="member-name">SPARTAN_X9</span>
+                                <span class="member-rank">Global Elite</span>
+                            </div>
+                            <span class="leader-badge">队长</span>
+                        </div>
+                        <div class="squad-member">
+                            <img src="https://via.placeholder.com/45" alt="Player">
+                            <div class="member-info">
+                                <span class="member-name">GHOST_FURIA</span>
+                                <span class="member-rank">Supreme</span>
+                            </div>
+                        </div>
+                        <div class="squad-member">
+                            <img src="https://via.placeholder.com/45" alt="Player">
+                            <div class="member-info">
+                                <span class="member-name">SLAYER_STRIKE</span>
+                                <span class="member-rank">Global Elite</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="add-member">
+                        <button class="add-btn">
+                            <i class="fas fa-user-plus"></i>
+                            <span>邀请玩家</span>
+                        </button>
+                        <button class="add-btn">
+                            <i class="fas fa-link"></i>
+                            <span>分享小队代码</span>
+                        </button>
+                    </div>
+                    <div class="squad-stats">
+                        <div class="squad-stat">
+                            <span class="stat-label">小队平均段位</span>
+                            <span class="stat-value">Global Elite</span>
+                        </div>
+                        <div class="squad-stat">
+                            <span class="stat-label">组队胜率</span>
+                            <span class="stat-value">68%</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="recent-matches">
+                    <div class="section-header">
+                        <h3><i class="fas fa-history"></i> 最近战绩</h3>
+                    </div>
+                    <div class="recent-match-list">
+                        <div class="recent-match">
+                            <div class="match-result win">胜利</div>
+                            <div class="match-info">
+                                <span class="match-map">Mirage</span>
+                                <span class="match-score">16-12</span>
+                            </div>
+                            <span class="match-time">2小时前</span>
+                        </div>
+                        <div class="recent-match">
+                            <div class="match-result lose">失败</div>
+                            <div class="match-info">
+                                <span class="match-map">Inferno</span>
+                                <span class="match-score">14-16</span>
+                            </div>
+                            <span class="match-time">3小时前</span>
+                        </div>
+                        <div class="recent-match">
+                            <div class="match-result win">胜利</div>
+                            <div class="match-info">
+                                <span class="match-map">Nuke</span>
+                                <span class="match-score">16-8</span>
+                            </div>
+                            <span class="match-time">昨天</span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

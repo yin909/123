@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSGO Vanguard - Command Center</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="nav-items">
+            <a href="index.html" class="nav-item">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>DASHBOARD</span>
+            </a>
+            <a href="matchmaking.html" class="nav-item">
+                <i class="fas fa-crosshair"></i>
+                <span>MATCHMAKING</span>
+            </a>
+            <a href="tournaments.html" class="nav-item">
+                <i class="fas fa-trophy"></i>
+                <span>TOURNAMENTS</span>
+            </a>
+            <a href="command-center.html" class="nav-item active">
+                <i class="fas fa-users"></i>
+                <span>COMMAND CENTER</span>
+            </a>
+        </div>
+        <div class="sidebar-bottom">
+            <a href="settings.html" class="nav-item">
+                <i class="fas fa-cog"></i>
+                <span>SYSTEMS</span>
+            </a>
+            <a href="#" class="nav-item disconnect" onclick="confirmDisconnect()">
+                <i class="fas fa-power-off"></i>
+                <span>DISCONNECT</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <header class="header">
+            <div class="header-left">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="搜索玩家、战队、赛事...">
+                </div>
+            </div>
+            <div class="header-center">
+                <div class="logo">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>CSGO VANGUARD</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="notification-btn">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge">3</span>
+                </button>
+                <button class="inventory-btn">
+                    <i class="fas fa-backpack"></i>
+                </button>
+                <a href="profile.html" class="profile-btn">
+                    <img src="https://via.placeholder.com/40" alt="Profile">
+                    <span>SPARTAN_X9</span>
+                </a>
+            </div>
+        </header>
+
+        <div class="command-container">
+            <section class="clan-header">
+                <div class="clan-info">
+                    <img src="https://via.placeholder.com/100" alt="Clan Logo" class="clan-logo">
+                    <div class="clan-details">
+                        <h1>SHADOW SQUAD</h1>
+                        <p>全球排名 #42 | 战队等级 15</p>
+                        <div class="clan-tags">
+                            <span class="clan-tag">竞技战队</span>
+                            <span class="clan-tag">招募中</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="clan-actions">
+                    <button class="btn btn-primary">发起战队匹配</button>
+                    <button class="btn btn-secondary">编辑资料</button>
+                </div>
+            </section>
+
+            <div class="command-content">
+                <div class="command-main">
+                    <section class="clan-members">
+                        <div class="section-header">
+                            <h2><i class="fas fa-users"></i> 战队成员</h2>
+                            <button class="invite-btn">邀请玩家</button>
+                        </div>
+                        <div class="members-grid">
+                            <div class="member-card leader">
+                                <img src="https://via.placeholder.com/80" alt="Member">
+                                <div class="member-info">
+                                    <h4>SPARTAN_X9</h4>
+                                    <span class="member-role">队长</span>
+                                    <span class="member-rank">Global Elite</span>
+                                </div>
+                                <div class="member-stats">
+                                    <div class="stat">
+                                        <span class="stat-value">1,250</span>
+                                        <span class="stat-label">战队积分</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="member-card">
+                                <img src="https://via.placeholder.com/80" alt="Member">
+                                <div class="member-info">
+                                    <h4>GHOST_FURIA</h4>
+                                    <span class="member-role">副队长</span>
+                                    <span class="member-rank">Supreme</span>
+                                </div>
+                                <div class="member-stats">
+                                    <div class="stat">
+                                        <span class="stat-value">980</span>
+                                        <span class="stat-label">战队积分</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="member-card">
+                                <img src="https://via.placeholder.com/80" alt="Member">
+                                <div class="member-info">
+                                    <h4>SLAYER_STRIKE</h4>
+                                    <span class="member-role">队员</span>
+                                    <span class="member-rank">Global Elite</span>
+                                </div>
+                                <div class="member-stats">
+                                    <div class="stat">
+                                        <span class="stat-value">850</span>
+                                        <span class="stat-label">战队积分</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="member-card">
+                                <img src="https://via.placeholder.com/80" alt="Member">
+                                <div class="member-info">
+                                    <h4>NOVA_X1</h4>
+                                    <span class="member-role">队员</span>
+                                    <span class="member-rank">Legendary Eagle</span>
+                                </div>
+                                <div class="member-stats">
+                                    <div class="stat">
+                                        <span class="stat-value">420</span>
+                                        <span class="stat-label">战队积分</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="clan-matches">
+                        <div class="section-header">
+                            <h2><i class="fas fa-calendar"></i> 战队战绩</h2>
+                        </div>
+                        <div class="matches-list">
+                            <div class="clan-match win">
+                                <div class="match-header">
+                                    <span class="match-date">2024-12-10</span>
+                                    <span class="match-result">胜利</span>
+                                </div>
+                                <div class="match-content">
+                                    <div class="match-team">
+                                        <img src="https://via.placeholder.com/40" alt="Clan">
+                                        <span>SHADOW SQUAD</span>
+                                    </div>
+                                    <div class="match-score">16 - 10</div>
+                                    <div class="match-team">
+                                        <span>RED DRAGONS</span>
+                                        <img src="https://via.placeholder.com/40" alt="Clan">
+                                    </div>
+                                </div>
+                                <div class="match-info">
+                                    <span class="match-map">Mirage</span>
+                                    <span class="match-type">战队联赛</span>
+                                </div>
+                            </div>
+                            <div class="clan-match lose">
+                                <div class="match-header">
+                                    <span class="match-date">2024-12-08</span>
+                                    <span class="match-result">失败</span>
+                                </div>
+                                <div class="match-content">
+                                    <div class="match-team">
+                                        <img src="https://via.placeholder.com/40" alt="Clan">
+                                        <span>SHADOW SQUAD</span>
+                                    </div>
+                                    <div class="match-score">14 - 16</div>
+                                    <div class="match-team">
+                                        <span>VIKING WARRIORS</span>
+                                        <img src="https://via.placeholder.com/40" alt="Clan">
+                                    </div>
+                                </div>
+                                <div class="match-info">
+                                    <span class="match-map">Inferno</span>
+                                    <span class="match-type">战队联赛</span>
+                                </div>
+                            </div>
+                            <div class="clan-match win">
+                                <div class="match-header">
+                                    <span class="match-date">2024-12-05</span>
+                                    <span class="match-result">胜利</span>
+                                </div>
+                                <div class="match-content">
+                                    <div class="match-team">
+                                        <img src="https://via.placeholder.com/40" alt="Clan">
+                                        <span>SHADOW SQUAD</span>
+                                    </div>
+                                    <div class="match-score">16 - 8</div>
+                                    <div class="match-team">
+                                        <span>BLUE PHANTOMS</span>
+                                        <img src="https://via.placeholder.com/40" alt="Clan">
+                                    </div>
+                                </div>
+                                <div class="match-info">
+                                    <span class="match-map">Nuke</span>
+                                    <span class="match-type">友谊赛</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="command-sidebar">
+                    <section class="clan-stats">
+                        <div class="section-header">
+                            <h3><i class="fas fa-chart-line"></i> 战队数据</h3>
+                        </div>
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <span class="stat-value">24</span>
+                                <span class="stat-label">总比赛数</span>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-value">71%</span>
+                                <span class="stat-label">胜率</span>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-value">1,250</span>
+                                <span class="stat-label">战队积分</span>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-value">15</span>
+                                <span class="stat-label">战队等级</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="clan-activity">
+                        <div class="section-header">
+                            <h3><i class="fas fa-clock"></i> 最近活动</h3>
+                        </div>
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <i class="fas fa-sign-in-alt"></i>
+                                <div class="activity-content">
+                                    <span class="activity-text">NOVA_X1 加入了战队</span>
+                                    <span class="activity-time">2小时前</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <i class="fas fa-gamepad"></i>
+                                <div class="activity-content">
+                                    <span class="activity-text">GHOST_FURIA 完成了一场比赛</span>
+                                    <span class="activity-time">5小时前</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <i class="fas fa-trophy"></i>
+                                <div class="activity-content">
+                                    <span class="activity-text">战队获得了比赛胜利</span>
+                                    <span class="activity-time">昨天</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="clan-recruitment">
+                        <div class="section-header">
+                            <h3><i class="fas fa-user-plus"></i> 招募信息</h3>
+                        </div>
+                        <div class="recruitment-card">
+                            <p>我们正在招募新队员，要求至少达到 Legendary Eagle 段位，有团队合作精神。</p>
+                            <div class="requirements">
+                                <span>段位要求: Legendary Eagle+</span>
+                                <span>年龄要求: 16+</span>
+                                <span>在线时间: 每周10小时+</span>
+                            </div>
+                            <button class="btn btn-primary">申请加入</button>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
